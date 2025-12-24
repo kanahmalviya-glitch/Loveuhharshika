@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:320vh; /* page scroll length */
+  background:
+    radial-gradient(circle at top,#ffd6e0,#ffeef3),
+    url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  display:flex;
+  justify-content:center;
+  padding-top:120px;
+  font-family:'Great Vibes',cursive;
+}
+
+/* ===== STICKY FRAME ===== */
+.stage{
+  width:360px;
+  height:240px;
+  position:sticky;
+  top:120px;
+}
+
+/* ===== ENVELOPE ===== */
+.envelope{
+  width:100%;
+  height:100%;
+  position:relative;
+  overflow:hidden; /* HARD MASK */
+}
+
+/* BACK */
+.back{
+  position:absolute;
+  inset:0;
+  background:#fff0f3;
+  border-radius:14px;
+  z-index:1;
+}
+
+/* FRONT */
+.front{
+  position:absolute;
+  inset:0;
+  background:#f4a6b8;
+  border-radius:14px;
+  z-index:5;
+  pointer-events:none;
+}
+
+/* FLAP */
+.flap{
+  position:absolute;
+  top:0;
+  width:100%;
+  height:55%;
+  background:#f08aa6;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform 1.2s ease;
+  z-index:6;
+}
+
+/* LETTER (TALLER THAN FRAME) */
+.letter{
+  position:absolute;
+  width:300px;
+  left:50%;
+  transform:translateX(-50%);
+  top:130px;              /* hidden position */
+  background:#fff;
+  border-radius:10px;
+  padding:16px 18px;
+  box-shadow:0 18px 36px rgba(0,0,0,.28);
+  opacity:0;
+  transition:top 1.4s ease, opacity 1s ease;
+  z-index:2;
+}
+
+/* OPEN STATE */
+.stage.open .flap{
+  transform:rotateX(180deg);
+}
+
+.stage.open .letter{
+  top:10px;    /* slides up & STOPS */
+  opacity:1;
+}
+
+/* LETTER CONTENT */
+.content{
+  font-size:1.4rem;
+  line-height:1.55;
+  color:#333;
+}
+
+/* GLOW TEXT */
+.glow{
+  color:#e63946;
+  text-shadow:0 0 6px #ff4d6d,0 0 14px #ff8fab;
+}
+
+/* BUTTON */
+.btn{
+  position:fixed;
+  bottom:26px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 30px;
+  background:#e63946;
+  color:white;
+  border:none;
+  border-radius:26px;
+  font-size:1rem;
+  cursor:pointer;
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage" id="stage">
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="back"></div>
+
+    <div class="letter">
+      <div class="content">
+
+<span class="glow">Heyy, Harshika</span> 💗  
+I’m sryy, <span class="glow">babyy</span> 🥹  
+Whatever I did was just a mazak mlm 🫠  
+I never meant to make you feel unloved, cutu 🌷  
+
+I love uhh so much 💖✨ and I’m really, really sryyy 🫶  
+You matter to meh more than my ego nothing over uhh sweetie 🥹🫶  
+more than a laugh 🫠  
+more than anything silly I could ever do ⭐  
+
+I just wanna be with you 🫶  
+and I promise I’ll never break yo heart 💓  
+becoz yo heart is something very precious to meh 🥹✨  
+You are very precious to meh 🌷  
+
+Being with you makes me feel chosen by fate ⭐  
+Loving you makes me feel lucky 🍀💗  
+And staying with you feels like something I want  
+for every version of my future ♾️✨  
+
+I’m blessed because I love you 💖  
+And I love you because you are you 🫶  
+Always. ♡ 🥹  
+
+I feel blessed not because life is perfect ✨  
+but because you’re in it 💗  
+
+Your laugh 🫠, your care 🌷, the way you stay —  
+they all feel like little gifts  
+my heart gets every single day 💓⭐  
+
+So this is just a little apology… 🥹  
+and a lot of love 💖💗  
+
+<span class="glow">Harshika</span>, you mean the world to me 🌍✨  
+I’m afraid of losing you 🥹  
+because my heart wants you forever ♾️💓  
+
+Loving you adds something special to my life 💖  
+something I can’t explain in words 🫶✨  
+
+If I had one lifetime wish ⭐  
+it would be to love you in every lifetime ♾️💗  
+
+You came into my life quietly 🌷  
+but you became the loudest beat in my heart 💓🥹  
+
+I’ll never leave you 🫶  
+and you’ll never feel unloved by meh, baby 💗  
+
+My <span class="glow">LOML</span> 💖  
+ILYSM, <span class="glow">HARSHI</span> 😭🫶✨  
+
+      </div>
+    </div>
+
+    <div class="front"></div>
+  </div>
+</div>
+
+<button class="btn" onclick="toggle()">OPEN / CLOSE</button>
+
+<!-- Romantic Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b0f76b1d5.mp3">
+</audio>
+
+<script>
+function toggle(){
+  document.getElementById('stage').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
